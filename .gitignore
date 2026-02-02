@@ -3,7 +3,7 @@
 *.log
 *.pyc
 *.swp
-.DS_Store
+.DS_Store/Users/aungkokonaing/Documents/Personal/habitTracker/HabitTracker/habit_tracker/.dart_tool
 .atom/
 .build/
 .buildlog/

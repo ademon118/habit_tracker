@@ -13,7 +13,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Habit Tracker',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFFF6B9D)),
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF43A047)),
         useMaterial3: true,
       ),
       home: const HomePage(),
