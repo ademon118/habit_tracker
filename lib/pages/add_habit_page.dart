@@ -1,6 +1,7 @@
-  import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import '../models/habit.dart';
 import '../services/habit_service.dart';
+import '../services/widget_data_service.dart';
 import 'habit_detail_page.dart';
 
 class AddHabitPage extends StatefulWidget {
@@ -128,6 +129,7 @@ class _AddHabitPageState extends State<AddHabitPage> {
     );
     
     HabitService().addHabit(habit);
+    updateHabitWidgetData();
     Navigator.pop(context, true); // Return true to indicate habit was added
   }
 

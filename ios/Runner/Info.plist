@@ -64,5 +64,18 @@ Use Face ID to authenticate securely</string>
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>Habit Tracker</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>habitTracker</string>
+			</array>
+			<key>CFBundleRoleEditor</key>
+			<string>Editor</string>
+		</dict>
+	</array>
 </dict>
 </plist>

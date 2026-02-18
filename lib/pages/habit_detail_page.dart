@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/habit.dart';
 import '../services/habit_service.dart';
+import '../services/widget_data_service.dart';
 
 class HabitDetailPage extends StatefulWidget {
   final String initialName;
@@ -182,6 +183,7 @@ class _HabitDetailPageState extends State<HabitDetailPage> {
     );
 
     HabitService().addHabit(habit);
+    updateHabitWidgetData();
     Navigator.pop(context, true);
   }
 

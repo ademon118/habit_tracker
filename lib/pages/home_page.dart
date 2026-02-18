@@ -7,6 +7,7 @@ import 'settings_page.dart';
 import '../services/habit_service.dart';
 import '../services/health_service.dart';
 import '../services/face_id_service.dart';
+import '../services/widget_data_service.dart';
 import '../models/habit.dart';
 
 class HomePage extends StatefulWidget {
@@ -26,6 +27,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
     _updateSelectedDateIndex();
     _loadHealthData();
+    updateHabitWidgetData();
   }
 
   @override
@@ -36,7 +38,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _loadHealthData();
+    if (state == AppLifecycleState.resumed) {
+      _loadHealthData();
+      updateHabitWidgetData();
+    }
   }
 
   /// Effective health type for a habit (from field or inferred from goalUnit/name).
@@ -333,6 +338,12 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                     setState(() {
                       habit.toggleCompletion(selectedDate);
                     });
+                    final today = DateTime.now();
+                    if (selectedDate.year == today.year &&
+                        selectedDate.month == today.month &&
+                        selectedDate.day == today.day) {
+                      updateHabitWidgetData();
+                    }
                   },
                   child: Container(
                     width: 32,
