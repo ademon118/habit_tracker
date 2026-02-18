@@ -1,9 +1,12 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'add_habit_page.dart';
+import 'audio_listener_page.dart';
 import 'habit_completion_page.dart';
+import 'settings_page.dart';
 import '../services/habit_service.dart';
 import '../services/health_service.dart';
+import '../services/face_id_service.dart';
 import '../models/habit.dart';
 
 class HomePage extends StatefulWidget {
@@ -570,11 +573,21 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                     ),
                   ),
                 ),
-                // Document/List icon
-                Icon(
-                  Icons.description_outlined,
-                  size: 28,
-                  color: Colors.grey.shade600,
+                // Listen / Audio (Control Center & Dynamic Island when backgrounded)
+                GestureDetector(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const AudioListenerPage(),
+                      ),
+                    );
+                  },
+                  child: Icon(
+                    Icons.headphones,
+                    size: 28,
+                    color: Colors.grey.shade600,
+                  ),
                 ),
                 // People/Community icon
                 Icon(
@@ -588,11 +601,36 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                   size: 28,
                   color: Colors.grey.shade600,
                 ),
-                // Settings icon
-                Icon(
-                  Icons.settings_outlined,
-                  size: 28,
-                  color: Colors.grey.shade600,
+                // Settings icon (Face ID required on iOS)
+                GestureDetector(
+                  onTap: () async {
+                    final authenticated = await FaceIdService.authenticate(
+                      reason: 'Authenticate to open Settings',
+                    );
+                    if (!mounted) return;
+                    if (authenticated) {
+                      await Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const SettingsPage(),
+                        ),
+                      );
+                    } else {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: const Text(
+                            'Authentication required to open Settings',
+                          ),
+                          behavior: SnackBarBehavior.floating,
+                        ),
+                      );
+                    }
+                  },
+                  child: Icon(
+                    Icons.settings_outlined,
+                    size: 28,
+                    color: Colors.grey.shade600,
+                  ),
                 ),
                 // Completion/summary button
                 Container(

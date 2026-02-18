@@ -26,12 +26,27 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>We need access to your camera to take your profile picture</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Use Face ID to authenticate securely
+Use Face ID to authenticate securely
+Use Face ID to authenticate securely
+Use Face ID to authenticate securely</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>This app reads health data such as steps to help track activity.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>This app writes health data to Apple Health.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>We need permission to save profile pictures to your library</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>We need access to your photo library to choose your profile picture</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+	</array>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>

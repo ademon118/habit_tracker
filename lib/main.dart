@@ -1,7 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:audio_service/audio_service.dart';
+import 'package:audio_session/audio_session.dart';
 import 'pages/home_page.dart';
+import 'services/audio_handler.dart';
+import 'services/audio_service_ref.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final session = await AudioSession.instance;
+  await session.configure(const AudioSessionConfiguration.music());
+  audioHandler = await AudioService.init(
+    builder: () => HabitTrackerAudioHandler(),
+    config: const AudioServiceConfig(
+      androidNotificationChannelId: 'com.habittracker.channel.audio',
+      androidNotificationChannelName: 'Audio playback',
+      androidNotificationOngoing: true,
+    ),
+  );
   runApp(const MyApp());
 }
 
